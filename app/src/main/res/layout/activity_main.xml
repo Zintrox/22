@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#2B231C"
+    android:orientation="vertical">
+
+    <!-- Mitad superior: pantalla -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#3A2A0A"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp">
+            <TextView android:id="@+id/heading" style="@style/Lcd"
+                android:layout_width="0dp" android:layout_weight="1" />
+            <TextClock style="@style/Lcd"
+                android:format12Hour="h:mm" android:format24Hour="HH:mm" />
+            <TextView android:id="@+id/battery" style="@style/Lcd"
+                android:layout_width="0dp" android:layout_weight="1" android:gravity="end" />
+        </LinearLayout>
+
+        <ViewFlipper
+            android:id="@+id/flipper"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#120D05">
+
+            <!-- Menú en pantalla dividida -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                <com.dialplayer.app.ui.MenuView android:id="@+id/menu"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" />
+                <com.dialplayer.app.ui.CoverCarouselView android:id="@+id/preview"
+                    android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- Ahora suena -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="8dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical">
+                    <com.dialplayer.app.ui.ReflectionView android:id="@+id/cover"
+                        android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" />
+                    <LinearLayout
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:paddingLeft="10dp">
+                        <TextView android:id="@+id/track" style="@style/Lcd"
+                            android:maxLines="2" android:textSize="18sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/artist" style="@style/Lcd" />
+                        <TextView android:id="@+id/album" style="@style/Lcd" />
+                        <TextView android:id="@+id/counter" style="@style/Lcd" />
+                    </LinearLayout>
+                </LinearLayout>
+                <ProgressBar android:id="@+id/bar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:progressBackgroundTint="#6B4E16" android:progressTint="#FFB000" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:id="@+id/elapsed" style="@style/Lcd"
+                        android:layout_width="0dp" android:layout_weight="1" />
+                    <TextView android:id="@+id/mode" style="@style/Lcd" />
+                    <TextView android:id="@+id/remaining" style="@style/Lcd"
+                        android:layout_width="0dp" android:layout_weight="1" android:gravity="end" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- Carrusel de álbumes -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+                <com.dialplayer.app.ui.CoverCarouselView android:id="@+id/browser"
+                    android:layout_width="match_parent" android:layout_height="0dp"
+                    android:layout_weight="1" />
+                <TextView android:id="@+id/browserTitle" style="@style/Lcd"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/browserArtist" style="@style/Lcd" />
+            </LinearLayout>
+        </ViewFlipper>
+    </LinearLayout>
+
+    <!-- Mitad inferior: dial -->
+    <com.dialplayer.app.wheel.ClickWheelView
+        android:id="@+id/wheel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>
